@@ -50,6 +50,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Keep slide-in animations from widening the page on phones */
+main { overflow-x: clip; }
+
 ::selection {
   background: var(--accent);
   color: #fff;
@@ -996,6 +999,11 @@ body::before {
   letter-spacing: 0.3px;
   word-break: break-all;
 }
+
+/* Verification numbers link straight to Cisco's credential check */
+a.cert-verify { text-decoration: none; transition: var(--transition); }
+a.cert-verify:hover,
+a.cert-verify:focus-visible { color: var(--accent-light); text-decoration: underline; }
 
 /* Certificate cards that carry a document thumbnail */
 .cert-card-doc { align-items: flex-start; }
