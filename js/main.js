@@ -107,7 +107,9 @@ function initScrollSpy() {
 
 /* ── Durations — computed from data-start / data-end so they never go stale ──
    Convention matches LinkedIn: both the start and end month count
-   (Jan 2026 – Feb 2026 = 2 mos). An open-ended role uses the current month. */
+   (Jan 2026 – Feb 2026 = 2 mos). An open-ended role uses the current month.
+   Roles marked data-internship show a duration but don't count toward the
+   "Years Experience" total, which covers professional (TAC) experience only. */
 function initDurations() {
   const items = document.querySelectorAll('.timeline-date[data-start]');
   if (!items.length) return;
@@ -119,7 +121,7 @@ function initDurations() {
   items.forEach(el => {
     const months = monthsInclusive(el.dataset.start, el.dataset.end || nowYM);
     if (months < 1) return;
-    totalMonths += months;
+    if (!el.hasAttribute('data-internship')) totalMonths += months;
 
     const span = document.createElement('span');
     span.className = 'timeline-duration';
