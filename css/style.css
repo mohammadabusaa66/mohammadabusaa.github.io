@@ -1306,6 +1306,42 @@ a.cert-verify:focus-visible { color: var(--accent-light); text-decoration: under
   letter-spacing: 0.3px;
 }
 
+/* Two linked repositories inside one project card */
+.project-repos { margin-bottom: 1.2rem; }
+
+.project-repo {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+  background: var(--accent-soft);
+  border: 1px solid rgba(59, 130, 246, 0.12);
+  border-radius: var(--radius);
+}
+
+.project-repo h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-100);
+  margin-bottom: 0.4rem;
+}
+
+.project-repo p {
+  font-size: 0.85rem;
+  color: var(--text-300);
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.project-repo .btn {
+  margin-top: auto;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  padding: 0.45rem 0.95rem;
+}
+
 /* ══════════════════════════════════════════════════════
    CONTACT
    ══════════════════════════════════════════════════════ */
@@ -1709,6 +1745,7 @@ textarea:focus-visible,
   .cert-featured-body h3,
   .skill-card h3,
   .project-card h3,
+  .project-repo h4,
   .contact-heading,
   .about-text p,
   .timeline-content ul li,
@@ -1722,6 +1759,7 @@ textarea:focus-visible,
   .section-subtitle,
   .skill-card p,
   .project-card > p,
+  .project-repo p,
   .cert-card p,
   .edu-card p,
   .award-card p,
@@ -1736,6 +1774,7 @@ textarea:focus-visible,
   .award-card,
   .recognition-card,
   .project-card,
+  .project-repo,
   .cert-card,
   .cert-featured,
   .edu-card,
@@ -1753,4 +1792,5 @@ textarea:focus-visible,
 
   a { color: inherit; text-decoration: none; }
   .contact-link-item span { color: #111; }
+  .project-repo .btn { padding: 0; background: none; color: #0b3a5b; }
 }
